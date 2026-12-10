@@ -39,6 +39,7 @@
             position: relative;
         }
 
+        /* Schneeflocken liegen über allem (inkl. Felder & Mitte), blockieren aber keine Klicks/Eingaben */
         .snowflakes {
             position: fixed;
             top: 0;
@@ -46,27 +47,37 @@
             width: 100%;
             height: 100%;
             pointer-events: none;
-            z-index: 0;
+            z-index: 10;
         }
 
         .snowflake {
             position: absolute;
             top: -10%;
-            color: rgba(255, 255, 255, 0.35);
+            color: rgba(255, 255, 255, 0.45);
             user-select: none;
+            pointer-events: none;
             animation: fall linear infinite;
         }
 
-        .snowflake:nth-child(1) { left: 10%; animation-duration: 12s; font-size: 1rem; }
-        .snowflake:nth-child(2) { left: 25%; animation-duration: 15s; animation-delay: 2s; font-size: 1.4rem; }
-        .snowflake:nth-child(3) { left: 40%; animation-duration: 10s; animation-delay: 4s; font-size: 0.9rem; }
-        .snowflake:nth-child(4) { left: 55%; animation-duration: 14s; animation-delay: 1s; font-size: 1.3rem; }
-        .snowflake:nth-child(5) { left: 70%; animation-duration: 11s; animation-delay: 3s; font-size: 1.1rem; }
-        .snowflake:nth-child(6) { left: 85%; animation-duration: 16s; animation-delay: 5s; font-size: 1.5rem; }
+        /* Dauer jeweils um ca. 10% erhöht (langsameres Rieseln) */
+        .snowflake:nth-child(1)  { left: 6%;  animation-duration: 13.2s; animation-delay: 0s;   font-size: 1rem; }
+        .snowflake:nth-child(2)  { left: 14%; animation-duration: 16.5s; animation-delay: 2s;   font-size: 1.4rem; }
+        .snowflake:nth-child(3)  { left: 22%; animation-duration: 11s;   animation-delay: 4s;   font-size: 0.9rem; }
+        .snowflake:nth-child(4)  { left: 30%; animation-duration: 14.3s; animation-delay: 1.5s; font-size: 1.2rem; }
+        .snowflake:nth-child(5)  { left: 38%; animation-duration: 15.4s; animation-delay: 1s;   font-size: 1.3rem; }
+        .snowflake:nth-child(6)  { left: 45%; animation-duration: 12.7s; animation-delay: 3.5s; font-size: 1rem; }
+        .snowflake:nth-child(7)  { left: 52%; animation-duration: 12.1s; animation-delay: 3s;   font-size: 1.1rem; }
+        .snowflake:nth-child(8)  { left: 59%; animation-duration: 17.6s; animation-delay: 5s;   font-size: 1.5rem; }
+        .snowflake:nth-child(9)  { left: 66%; animation-duration: 13.8s; animation-delay: 0.8s; font-size: 0.95rem; }
+        .snowflake:nth-child(10) { left: 73%; animation-duration: 15.9s; animation-delay: 2.8s; font-size: 1.25rem; }
+        .snowflake:nth-child(11) { left: 80%; animation-duration: 11.6s; animation-delay: 4.5s; font-size: 1.05rem; }
+        .snowflake:nth-child(12) { left: 86%; animation-duration: 14.9s; animation-delay: 1.8s; font-size: 1.35rem; }
+        .snowflake:nth-child(13) { left: 92%; animation-duration: 12.4s; animation-delay: 3.2s; font-size: 0.9rem; }
+        .snowflake:nth-child(14) { left: 97%; animation-duration: 17.1s; animation-delay: 5.5s; font-size: 1.2rem; }
 
         @keyframes fall {
-            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
-            100% { transform: translateY(110vh) rotate(360deg); opacity: 0.1; }
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.85; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0.15; }
         }
 
         .container {
@@ -206,26 +217,54 @@
             font-size: 1.4rem;
         }
 
-        .words-summary {
+        /* Buchstaben-Kästchen auf Seite 2: hier Schriftart & Optik anpassen */
+        .words-grid {
             display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-            margin-top: 14px;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 16px;
         }
 
-        .word-chip {
+        .word-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .row-label {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-right: 6px;
+            min-width: 54px;
+            text-align: right;
+        }
+
+        .boxes-group {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .letter-box {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 36px;
             background-color: var(--bg-dark);
             border: 1px solid var(--gold);
+            border-radius: 6px;
             color: var(--gold);
-            padding: 6px 14px;
-            border-radius: 20px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 1.1rem;
             font-weight: bold;
-            font-size: 0.95rem;
+            text-transform: uppercase;
         }
 
-        .lock-task-card, .bonus-card {
+        .lock-task-card {
             background-color: rgba(9, 28, 21, 0.75);
             border: 1px solid var(--border-gold);
             border-left: 5px solid var(--gold);
@@ -236,7 +275,7 @@
             animation: fadeIn 0.8s ease;
         }
 
-        .lock-task-card h3, .bonus-card h3 {
+        .lock-task-card h3 {
             color: var(--gold);
             margin-bottom: 10px;
             font-family: Georgia, serif;
@@ -252,6 +291,19 @@
             color: var(--text-main);
         }
 
+        .subtle-hint {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .subtle-hint code {
+            font-family: "Courier New", Courier, monospace;
+            color: var(--gold);
+            background-color: var(--bg-dark);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
@@ -260,6 +312,7 @@
         @media (max-width: 480px) {
             .container { padding: 20px; }
             h1 { font-size: 1.4rem; }
+            .letter-box { width: 28px; height: 32px; font-size: 1rem; }
         }
     </style>
 </head>
@@ -272,6 +325,14 @@
         <div class="snowflake">❄</div>
         <div class="snowflake">❅</div>
         <div class="snowflake">❆</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
     </div>
 
     <div class="container">
@@ -315,7 +376,7 @@
             </div>
         </div>
 
-        <!-- STUFE 2: GLÜCKWUNSCH, BUCHSTABENZÄHL-AUFGABE FÜR DAS SCHLOSS & FOLGERÄTSEL -->
+        <!-- STUFE 2: GLÜCKWUNSCH & SUBTILE HINWEISE FÜR DAS SCHLOSS -->
         <div id="stage-2" class="hidden">
             <header>
                 <div class="festive-icons">🎉🔒✨</div>
@@ -326,35 +387,39 @@
             <div class="success-banner">
                 <h2>Ihr habt die richtigen Lösungen gefunden!</h2>
                 <p style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-                    Hier sind die drei erratenen Wörter:
+                    Hier sind eure Wörter:
                 </p>
-                <div class="words-summary">
-                    <span id="out-w1" class="word-chip"></span>
-                    <span id="out-w2" class="word-chip"></span>
-                    <span id="out-w3" class="word-chip"></span>
+                <div class="words-grid">
+                   <div class="word-row">
+                        <div id="boxes-w1" class="boxes-group"></div>
+                    </div>
+                    <div class="word-row">
+                        <div id="boxes-w2" class="boxes-group"></div>
+                    </div>
+                    <div class="word-row">
+                        <div id="boxes-w3" class="boxes-group"></div>
+                    </div>
                 </div>
             </div>
 
             <div class="lock-task-card">
                 <h3>🔐 Die Kombination für das Zahlenschloss</h3>
                 <p>
-                    Ihr habt die Lösung gefunden, doch wie könnte jetzt die Kombination des Schlossen sein?
+                    Ihr habt die Lösung gefunden, doch wie könnte jetzt die Kombination des Schlosses sein?
                 </p>
                 <div class="lock-rule">
                     <strong>Aufgabe:</strong> Die richtige Kombination eingeben!
                 </div>
             </div>
-
-           
         </div>
     </div>
 
     <script>
         // HIER DEINE DREI RICHTIGEN LÖSUNGSWÖRTER EINTRAGEN (Kleinschreibung reicht):
         const RICHTIGE_WOERTER = [
-            "stern",
-            "schlitten",
-            "krippe"
+            "1",
+            "2",
+            "3"
         ];
 
         const wordInputs = [
@@ -376,10 +441,15 @@
             return text.trim().toLowerCase();
         }
 
-        function formatDisplayWord(text) {
-            const clean = text.trim();
-            if (!clean) return "";
-            return clean.charAt(0).toUpperCase() + clean.slice(1).toLowerCase();
+        function renderLetterBoxes(containerId, word) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = "";
+            for (const char of word.trim()) {
+                const box = document.createElement("span");
+                box.className = "letter-box";
+                box.textContent = char;
+                container.appendChild(box);
+            }
         }
 
         function checkWords() {
@@ -394,9 +464,9 @@
             const allCorrect = userWords.every((word, idx) => word === RICHTIGE_WOERTER[idx]);
 
             if (allCorrect) {
-                document.getElementById('out-w1').textContent = formatDisplayWord(wordInputs[0].value);
-                document.getElementById('out-w2').textContent = formatDisplayWord(wordInputs[1].value);
-                document.getElementById('out-w3').textContent = formatDisplayWord(wordInputs[2].value);
+                renderLetterBoxes("boxes-w1", wordInputs[0].value);
+                renderLetterBoxes("boxes-w2", wordInputs[1].value);
+                renderLetterBoxes("boxes-w3", wordInputs[2].value);
 
                 document.getElementById('stage-1').classList.add('hidden');
                 document.getElementById('stage-2').classList.remove('hidden');
@@ -408,3 +478,5 @@
 
 </body>
 </html>
+
+
