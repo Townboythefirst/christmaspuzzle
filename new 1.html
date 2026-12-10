@@ -3,16 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zugangscode Ermittlung</title>
+    <title>Weihnachtsrätsel – Zahlenschloss</title>
     <style>
         :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent: #38bdf8;
-            --accent-glow: rgba(56, 189, 248, 0.2);
-            --border-color: #334155;
+            --bg-dark: #091c15;       /* Tiefes Tannengrün */
+            --bg-light: #123528;      /* Warmes Waldgrün */
+            --card-bg: #163026;       /* Kartenhintergrund */
+            --red-accent: #b91c1c;    /* Festliches Rot */
+            --gold: #eab308;          /* Warmes Gold */
+            --gold-glow: rgba(234, 179, 8, 0.25);
+            --text-main: #fefce8;     /* Warmes Cremeweiß */
+            --text-muted: #cbd5e1;
+            --border-gold: rgba(234, 179, 8, 0.4);
         }
 
         * {
@@ -22,8 +24,8 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color);
+            font-family: Georgia, "Times New Roman", serif;
+            background: radial-gradient(circle at top, var(--bg-light), var(--bg-dark));
             color: var(--text-main);
             line-height: 1.6;
             display: flex;
@@ -31,163 +33,223 @@
             align-items: center;
             min-height: 100vh;
             padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Sanfter Schneefall im Hintergrund (rein CSS) */
+        .snowflakes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10%;
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 1.2rem;
+            user-select: none;
+            animation: fall linear infinite;
+        }
+
+        .snowflake:nth-child(1) { left: 10%; animation-duration: 12s; animation-delay: 0s; font-size: 1rem; }
+        .snowflake:nth-child(2) { left: 25%; animation-duration: 15s; animation-delay: 2s; font-size: 1.4rem; }
+        .snowflake:nth-child(3) { left: 40%; animation-duration: 10s; animation-delay: 4s; font-size: 0.9rem; }
+        .snowflake:nth-child(4) { left: 55%; animation-duration: 14s; animation-delay: 1s; font-size: 1.3rem; }
+        .snowflake:nth-child(5) { left: 70%; animation-duration: 11s; animation-delay: 3s; font-size: 1.1rem; }
+        .snowflake:nth-child(6) { left: 85%; animation-duration: 16s; animation-delay: 5s; font-size: 1.5rem; }
+        .snowflake:nth-child(7) { left: 93%; animation-duration: 13s; animation-delay: 2.5s; font-size: 1rem; }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0.1; }
         }
 
         .container {
+            position: relative;
+            z-index: 1;
             max-width: 600px;
             width: 100%;
             background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
+            border: 2px solid var(--border-gold);
+            border-radius: 18px;
             padding: 35px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 25px 35px -5px rgba(0, 0, 0, 0.6), 0 0 20px var(--gold-glow);
         }
 
         header {
             text-align: center;
             margin-bottom: 30px;
-            border-bottom: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-gold);
             padding-bottom: 20px;
         }
 
-        .lock-icon {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-            display: inline-block;
+        .festive-icons {
+            font-size: 2.4rem;
+            margin-bottom: 8px;
+            letter-spacing: 6px;
         }
 
         h1 {
-            font-size: 1.5rem;
+            font-size: 1.7rem;
+            color: var(--gold);
             letter-spacing: 0.5px;
             margin-bottom: 8px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.4);
         }
 
         .subtitle {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             color: var(--text-muted);
             font-size: 0.95rem;
         }
 
         .question-card {
-            background-color: rgba(15, 23, 42, 0.6);
-            border: 1px solid var(--border-color);
-            border-left: 4px solid var(--accent);
-            border-radius: 8px;
+            background: linear-gradient(145deg, rgba(185, 28, 28, 0.25), rgba(9, 28, 21, 0.7));
+            border: 1px solid var(--border-gold);
+            border-left: 5px solid var(--red-accent);
+            border-radius: 10px;
             padding: 20px;
             margin-bottom: 20px;
-            transition: transform 0.2s ease;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
         .question-card:hover {
-            transform: translateX(4px);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
         }
 
         .digit-badge {
             display: inline-block;
-            background-color: var(--accent-glow);
-            color: var(--accent);
+            background-color: var(--red-accent);
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             font-size: 0.75rem;
             font-weight: 700;
             text-transform: uppercase;
-            padding: 4px 10px;
+            padding: 4px 12px;
             border-radius: 20px;
             margin-bottom: 10px;
             letter-spacing: 1px;
+            border: 1px solid var(--gold);
         }
 
         .question-text {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             font-size: 1.05rem;
             font-weight: 500;
         }
 
         .note-box {
             margin-top: 30px;
-            padding: 15px;
-            background-color: rgba(56, 189, 248, 0.1);
-            border: 1px dashed var(--accent);
-            border-radius: 8px;
+            padding: 18px;
+            background-color: rgba(9, 28, 21, 0.65);
+            border: 1px dashed var(--gold);
+            border-radius: 10px;
             text-align: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             font-size: 0.9rem;
             color: var(--text-muted);
         }
 
         .note-box strong {
-            color: var(--text-main);
+            color: var(--gold);
         }
 
-        /* Optionaler kleiner Notizblock für den Nutzer zum Eintippen vor Ort */
         .scratchpad {
             display: flex;
             justify-content: center;
-            gap: 12px;
+            gap: 14px;
             margin-top: 15px;
         }
 
         .scratchpad input {
-            width: 45px;
-            height: 55px;
-            background-color: var(--bg-color);
-            border: 2px solid var(--border-color);
-            border-radius: 8px;
-            color: var(--accent);
-            font-size: 1.5rem;
+            width: 48px;
+            height: 58px;
+            background-color: var(--bg-dark);
+            border: 2px solid var(--border-gold);
+            border-radius: 10px;
+            color: var(--gold);
+            font-size: 1.6rem;
             font-weight: bold;
             text-align: center;
             outline: none;
+            transition: all 0.2s ease;
         }
 
         .scratchpad input:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 10px var(--accent-glow);
+            border-color: var(--gold);
+            box-shadow: 0 0 12px var(--gold-glow);
+            transform: scale(1.05);
         }
 
         @media (max-width: 480px) {
             .container {
                 padding: 20px;
             }
+            h1 {
+                font-size: 1.4rem;
+            }
         }
     </style>
 </head>
 <body>
 
+    <!-- Dekorativer Schneefall -->
+    <div class="snowflakes" aria-hidden="true">
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❄</div>
+    </div>
+
     <div class="container">
         <header>
-            <div class="lock-icon">🔒</div>
-            <h1>Code-Ermittlung</h1>
-            <p class="subtitle">Beantworte die folgenden drei Fragen. Die Antworten ergeben der Reihe nach die Kombination für das Zahlenschloss.</p>
+            <div class="festive-icons">🎄🔒🎁</div>
+            <h1>Weihnachtliches Zahlenschloss</h1>
+            <p class="subtitle">Löse die drei weihnachtlichen Rätsel. Die Antworten ergeben der Reihe nach den Code für das Schloss.</p>
         </header>
 
         <main>
             <!-- FRAGE 1 -->
             <div class="question-card">
-                <span class="digit-badge">1. Ziffer</span>
+                <span class="digit-badge">★ 1. Ziffer</span>
                 <p class="question-text">
-                    Hier steht deine erste Frage (z. B. Wie viele Räder hat ein Dreirad?)
+                    Hier steht deine erste Frage (z. B. Wie viele Kerzen brennen an Heiligabend auf einem klassischen Adventskranz?)
                 </p>
             </div>
 
             <!-- FRAGE 2 -->
             <div class="question-card">
-                <span class="digit-badge">2. Ziffer</span>
+                <span class="digit-badge">★ 2. Ziffer</span>
                 <p class="question-text">
-                    Hier steht deine zweite Frage (z. B. Wie viele Kontinente gibt es auf der Erde?)
+                    Hier steht deine zweite Frage (z. B. Wie viele Rentiere ziehen den Schlitten des Weihnachtsmanns inklusive Rudolph?)
                 </p>
             </div>
 
             <!-- FRAGE 3 -->
             <div class="question-card">
-                <span class="digit-badge">3. Ziffer</span>
+                <span class="digit-badge">★ 3. Ziffer</span>
                 <p class="question-text">
-                    Hier steht deine dritte Frage (z. B. Welche Zahl kommt nach der Acht?)
+                    Hier steht deine dritte Frage (z. B. Wie viele Heilige Drei Könige brachten Geschenke zur Krippe?)
                 </p>
             </div>
         </main>
 
         <div class="note-box">
-            <strong>Merkhilfe:</strong> Du kannst die Ziffern hier kurz für dich notieren, bevor du sie am physischen Schloss einstellst (es findet keine Überprüfung statt).
+            <strong>Merkzettel:</strong> Notiere dir hier deine gefundenen Ziffern, bevor du sie am Schloss einstellst.
             <div class="scratchpad">
-                <input type="text" maxlength="1" inputmode="numeric" aria-label="Erste Ziffer" placeholder="-">
-                <input type="text" maxlength="1" inputmode="numeric" aria-label="Zweite Ziffer" placeholder="-">
-                <input type="text" maxlength="1" inputmode="numeric" aria-label="Dritte Ziffer" placeholder="-">
+                <input type="text" maxlength="1" inputmode="numeric" aria-label="Erste Ziffer" placeholder="•">
+                <input type="text" maxlength="1" inputmode="numeric" aria-label="Zweite Ziffer" placeholder="•">
+                <input type="text" maxlength="1" inputmode="numeric" aria-label="Dritte Ziffer" placeholder="•">
             </div>
         </div>
     </div>
