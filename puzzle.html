@@ -6,13 +6,15 @@
     <title>Weihnachtsrätsel – Zahlenschloss</title>
     <style>
         :root {
-            --bg-dark: #091c15;       /* Tiefes Tannengrün */
-            --bg-light: #123528;      /* Warmes Waldgrün */
-            --card-bg: #163026;       /* Kartenhintergrund */
-            --red-accent: #b91c1c;    /* Festliches Rot */
-            --gold: #eab308;          /* Warmes Gold */
+            --bg-dark: #091c15;
+            --bg-light: #123528;
+            --card-bg: #163026;
+            --red-accent: #b91c1c;
+            --red-hover: #991b1b;
+            --green-success: #15803d;
+            --gold: #eab308;
             --gold-glow: rgba(234, 179, 8, 0.25);
-            --text-main: #fefce8;     /* Warmes Cremeweiß */
+            --text-main: #fefce8;
             --text-muted: #cbd5e1;
             --border-gold: rgba(234, 179, 8, 0.4);
         }
@@ -37,7 +39,7 @@
             position: relative;
         }
 
-        /* Sanfter Schneefall im Hintergrund (rein CSS) */
+        /* Schneefall */
         .snowflakes {
             position: fixed;
             top: 0;
@@ -52,18 +54,16 @@
             position: absolute;
             top: -10%;
             color: rgba(255, 255, 255, 0.35);
-            font-size: 1.2rem;
             user-select: none;
             animation: fall linear infinite;
         }
 
-        .snowflake:nth-child(1) { left: 10%; animation-duration: 12s; animation-delay: 0s; font-size: 1rem; }
+        .snowflake:nth-child(1) { left: 10%; animation-duration: 12s; font-size: 1rem; }
         .snowflake:nth-child(2) { left: 25%; animation-duration: 15s; animation-delay: 2s; font-size: 1.4rem; }
         .snowflake:nth-child(3) { left: 40%; animation-duration: 10s; animation-delay: 4s; font-size: 0.9rem; }
         .snowflake:nth-child(4) { left: 55%; animation-duration: 14s; animation-delay: 1s; font-size: 1.3rem; }
         .snowflake:nth-child(5) { left: 70%; animation-duration: 11s; animation-delay: 3s; font-size: 1.1rem; }
         .snowflake:nth-child(6) { left: 85%; animation-duration: 16s; animation-delay: 5s; font-size: 1.5rem; }
-        .snowflake:nth-child(7) { left: 93%; animation-duration: 13s; animation-delay: 2.5s; font-size: 1rem; }
 
         @keyframes fall {
             0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
@@ -84,7 +84,7 @@
 
         header {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
             border-bottom: 1px solid var(--border-gold);
             padding-bottom: 20px;
         }
@@ -98,7 +98,6 @@
         h1 {
             font-size: 1.7rem;
             color: var(--gold);
-            letter-spacing: 0.5px;
             margin-bottom: 8px;
             text-shadow: 0 2px 4px rgba(0,0,0,0.4);
         }
@@ -114,14 +113,8 @@
             border: 1px solid var(--border-gold);
             border-left: 5px solid var(--red-accent);
             border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 20px;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .question-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+            padding: 18px 20px;
+            margin-bottom: 18px;
         }
 
         .digit-badge {
@@ -134,7 +127,7 @@
             text-transform: uppercase;
             padding: 4px 12px;
             border-radius: 20px;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             letter-spacing: 1px;
             border: 1px solid var(--gold);
         }
@@ -142,40 +135,33 @@
         .question-text {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             font-size: 1.05rem;
-            font-weight: 500;
         }
 
-        .note-box {
-            margin-top: 30px;
-            padding: 18px;
-            background-color: rgba(9, 28, 21, 0.65);
-            border: 1px dashed var(--gold);
-            border-radius: 10px;
+        .code-section {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: rgba(9, 28, 21, 0.75);
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
             text-align: center;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-
-        .note-box strong {
-            color: var(--gold);
         }
 
         .scratchpad {
             display: flex;
             justify-content: center;
             gap: 14px;
-            margin-top: 15px;
+            margin: 15px 0;
         }
 
         .scratchpad input {
-            width: 48px;
-            height: 58px;
+            width: 52px;
+            height: 62px;
             background-color: var(--bg-dark);
             border: 2px solid var(--border-gold);
             border-radius: 10px;
             color: var(--gold);
-            font-size: 1.6rem;
+            font-size: 1.7rem;
             font-weight: bold;
             text-align: center;
             outline: none;
@@ -188,19 +174,96 @@
             transform: scale(1.05);
         }
 
+        .btn {
+            background-color: var(--red-accent);
+            color: #fff;
+            border: 1px solid var(--gold);
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.1s ease;
+            margin-top: 5px;
+        }
+
+        .btn:hover {
+            background-color: var(--red-hover);
+            transform: translateY(-1px);
+        }
+
+        .error-msg {
+            color: #fca5a5;
+            font-size: 0.9rem;
+            margin-top: 12px;
+            min-height: 1.4em;
+            font-weight: 500;
+        }
+
+        /* Bereich für Stufe 2 (anfangs versteckt) */
+        .hidden {
+            display: none;
+        }
+
+        .success-banner {
+            background: linear-gradient(145deg, rgba(21, 128, 61, 0.35), rgba(9, 28, 21, 0.8));
+            border: 2px solid var(--gold);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 25px;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .success-banner h2 {
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        .code-highlight {
+            display: inline-block;
+            background-color: var(--bg-dark);
+            color: var(--gold);
+            font-family: monospace;
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 6px;
+            padding: 8px 18px;
+            border-radius: 8px;
+            border: 1px dashed var(--gold);
+            margin: 12px 0;
+        }
+
+        .bonus-card {
+            background-color: rgba(9, 28, 21, 0.7);
+            border: 1px solid var(--border-gold);
+            border-left: 5px solid var(--gold);
+            border-radius: 10px;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .bonus-card h3 {
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-family: Georgia, serif;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
         @media (max-width: 480px) {
-            .container {
-                padding: 20px;
-            }
-            h1 {
-                font-size: 1.4rem;
-            }
+            .container { padding: 20px; }
+            h1 { font-size: 1.4rem; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Dekorativer Schneefall -->
     <div class="snowflakes" aria-hidden="true">
         <div class="snowflake">❄</div>
         <div class="snowflake">❅</div>
@@ -208,51 +271,123 @@
         <div class="snowflake">❄</div>
         <div class="snowflake">❅</div>
         <div class="snowflake">❆</div>
-        <div class="snowflake">❄</div>
     </div>
 
     <div class="container">
-        <header>
-            <div class="festive-icons">🎄🔒🎁</div>
-            <h1>Weihnachtliches Zahlenschloss</h1>
-            <p class="subtitle">Löse die drei weihnachtlichen Rätsel. Die Antworten ergeben der Reihe nach den Code für das Schloss.</p>
-        </header>
+        <!-- STUFE 1: DIE 3 FRAGEN -->
+        <div id="stage-1">
+            <header>
+                <div class="festive-icons">🎄🔒🎁</div>
+                <h1>Weihnachtliches Zahlenschloss</h1>
+                <p class="subtitle">Löse die drei Rätsel und gib die Ziffern unten ein, um den Code zu prüfen.</p>
+            </header>
 
-        <main>
-            <!-- FRAGE 1 -->
-            <div class="question-card">
-                <span class="digit-badge">★ 1. Ziffer</span>
-                <p class="question-text">
-                    Hier steht deine erste Frage (z. B. Wie viele Kerzen brennen an Heiligabend auf einem klassischen Adventskranz?)
+            <main>
+                <div class="question-card">
+                    <span class="digit-badge">★ 1. Ziffer</span>
+                    <p class="question-text">
+                        Frage 1: Wie viele Kerzen brennen an Heiligabend auf einem klassischen Adventskranz?
+                    </p>
+                </div>
+
+                <div class="question-card">
+                    <span class="digit-badge">★ 2. Ziffer</span>
+                    <p class="question-text">
+                        Frage 2: Wie viele Rentiere ziehen den Schlitten des Weihnachtsmanns (inklusive Rudolph)?
+                    </p>
+                </div>
+
+                <div class="question-card">
+                    <span class="digit-badge">★ 3. Ziffer</span>
+                    <p class="question-text">
+                        Frage 3: Wie viele Heilige Drei Könige brachten Geschenke zur Krippe?
+                    </p>
+                </div>
+            </main>
+
+            <div class="code-section">
+                <strong>Kombination prüfen:</strong>
+                <div class="scratchpad">
+                    <input type="text" id="d1" maxlength="1" inputmode="numeric" aria-label="Erste Ziffer" placeholder="•">
+                    <input type="text" id="d2" maxlength="1" inputmode="numeric" aria-label="Zweite Ziffer" placeholder="•">
+                    <input type="text" id="d3" maxlength="1" inputmode="numeric" aria-label="Dritte Ziffer" placeholder="•">
+                </div>
+                <button class="btn" onclick="checkCode()">Code überprüfen</button>
+                <div id="error-msg" class="error-msg"></div>
+            </div>
+        </div>
+
+        <!-- STUFE 2: GLÜCKWUNSCH & AUFBAUENDES RÄTSEL -->
+        <div id="stage-2" class="hidden">
+            <header>
+                <div class="festive-icons">🎉🔓✨</div>
+                <h1>Rätsel gelöst!</h1>
+            </header>
+
+            <div class="success-banner">
+                <h2>Herzlichen Glückwunsch!</h2>
+                <p style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                    Ihr habt die richtige Kombination erraten! Gebt diesen Code jetzt in das physische Zahlenschloss ein:
                 </p>
+                <div id="display-code" class="code-highlight">493</div>
             </div>
 
-            <!-- FRAGE 2 -->
-            <div class="question-card">
-                <span class="digit-badge">★ 2. Ziffer</span>
-                <p class="question-text">
-                    Hier steht deine zweite Frage (z. B. Wie viele Rentiere ziehen den Schlitten des Weihnachtsmanns inklusive Rudolph?)
+            <div class="bonus-card">
+                <h3>🎁 Teil 2: Das nächste Geheimnis</h3>
+                <p style="margin-bottom: 12px;">
+                    Habt ihr das Schloss geöffnet? Sehr gut! Doch die Reise ist noch nicht ganz vorbei. 
+                    Für den nächsten Hinweis braucht ihr euren gerade gefundenen Code (<strong id="ref-code">493</strong>):
                 </p>
-            </div>
-
-            <!-- FRAGE 3 -->
-            <div class="question-card">
-                <span class="digit-badge">★ 3. Ziffer</span>
-                <p class="question-text">
-                    Hier steht deine dritte Frage (z. B. Wie viele Heilige Drei Könige brachten Geschenke zur Krippe?)
+                <p>
+                    <em>„Nehmt die <strong>erste Ziffer</strong> eures Codes, multipliziert sie mit der <strong>dritten Ziffer</strong> und zieht davon die <strong>zweite Ziffer</strong> ab. Schaut dann auf Seite [Ergebnis] in dem Buch, das ihr gerade befreit habt!“</em>
                 </p>
-            </div>
-        </main>
-
-        <div class="note-box">
-            <strong>Merkzettel:</strong> Notiere dir hier deine gefundenen Ziffern, bevor du sie am Schloss einstellst.
-            <div class="scratchpad">
-                <input type="text" maxlength="1" inputmode="numeric" aria-label="Erste Ziffer" placeholder="•">
-                <input type="text" maxlength="1" inputmode="numeric" aria-label="Zweite Ziffer" placeholder="•">
-                <input type="text" maxlength="1" inputmode="numeric" aria-label="Dritte Ziffer" placeholder="•">
+                <p style="margin-top: 15px; font-size: 0.85rem; color: var(--text-muted);">
+                    (Diesen Text kannst du im HTML-Code ganz leicht an dein eigenes Folge-Rätsel anpassen!)
+                </p>
             </div>
         </div>
     </div>
+
+    <script>
+        // HIER DEINEN RICHTIGEN 3-STELLIGEN CODE EINTRAGEN:
+        const RICHTIGER_CODE = "493";
+
+        // Automatisch zum nächsten Eingabefeld springen
+        const inputs = [document.getElementById('d1'), document.getElementById('d2'), document.getElementById('d3')];
+        inputs.forEach((input, index) => {
+            input.addEventListener('input', () => {
+                if (input.value.length === 1 && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+            });
+            // Ermöglicht Absenden mit der Enter-Taste
+            input.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') checkCode();
+            });
+        });
+
+        function checkCode() {
+            const eingabe = inputs.map(i => i.value.trim()).join('');
+            const errorMsg = document.getElementById('error-msg');
+
+            if (eingabe.length < 3) {
+                errorMsg.textContent = "Bitte gib alle drei Ziffern ein.";
+                return;
+            }
+
+            if (eingabe === RICHTIGER_CODE) {
+                // Code anzeigen und auf Stufe 2 umschalten
+                document.getElementById('display-code').textContent = RICHTIGER_CODE;
+                document.getElementById('ref-code').textContent = RICHTIGER_CODE;
+                document.getElementById('stage-1').classList.add('hidden');
+                document.getElementById('stage-2').classList.remove('hidden');
+            } else {
+                errorMsg.textContent = "Leider falsch – überprüft eure Antworten noch einmal!";
+                inputs.forEach(i => i.value = '');
+                inputs[0].focus();
+            }
+        }
+    </script>
 
 </body>
 </html>
