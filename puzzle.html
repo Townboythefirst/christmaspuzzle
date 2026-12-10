@@ -11,7 +11,7 @@
             --card-bg: #163026;
             --red-accent: #b91c1c;
             --red-hover: #991b1b;
-            --green-success: #15803d;
+            --green-box: rgba(21, 128, 61, 0.25);
             --gold: #eab308;
             --gold-glow: rgba(234, 179, 8, 0.25);
             --text-main: #fefce8;
@@ -39,7 +39,6 @@
             position: relative;
         }
 
-        /* Schneefall */
         .snowflakes {
             position: fixed;
             top: 0;
@@ -73,7 +72,7 @@
         .container {
             position: relative;
             z-index: 1;
-            max-width: 600px;
+            max-width: 620px;
             width: 100%;
             background-color: var(--card-bg);
             border: 2px solid var(--border-gold);
@@ -135,43 +134,31 @@
         .question-text {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             font-size: 1.05rem;
+            margin-bottom: 12px;
         }
 
-        .code-section {
-            margin-top: 25px;
-            padding: 20px;
-            background-color: rgba(9, 28, 21, 0.75);
-            border: 1px solid var(--border-gold);
-            border-radius: 12px;
-            text-align: center;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
-
-        .scratchpad {
-            display: flex;
-            justify-content: center;
-            gap: 14px;
-            margin: 15px 0;
-        }
-
-        .scratchpad input {
-            width: 52px;
-            height: 62px;
+        .word-input {
+            width: 100%;
+            padding: 11px 14px;
             background-color: var(--bg-dark);
             border: 2px solid var(--border-gold);
-            border-radius: 10px;
+            border-radius: 8px;
             color: var(--gold);
-            font-size: 1.7rem;
-            font-weight: bold;
-            text-align: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 1rem;
             outline: none;
-            transition: all 0.2s ease;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .scratchpad input:focus {
+        .word-input:focus {
             border-color: var(--gold);
-            box-shadow: 0 0 12px var(--gold-glow);
-            transform: scale(1.05);
+            box-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        .submit-area {
+            text-align: center;
+            margin-top: 22px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
         .btn {
@@ -184,7 +171,6 @@
             border-radius: 8px;
             cursor: pointer;
             transition: background 0.2s ease, transform 0.1s ease;
-            margin-top: 5px;
         }
 
         .btn:hover {
@@ -194,61 +180,76 @@
 
         .error-msg {
             color: #fca5a5;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             margin-top: 12px;
             min-height: 1.4em;
             font-weight: 500;
         }
 
-        /* Bereich für Stufe 2 (anfangs versteckt) */
         .hidden {
             display: none;
         }
 
         .success-banner {
-            background: linear-gradient(145deg, rgba(21, 128, 61, 0.35), rgba(9, 28, 21, 0.8));
+            background: linear-gradient(145deg, var(--green-box), rgba(9, 28, 21, 0.85));
             border: 2px solid var(--gold);
             border-radius: 12px;
-            padding: 20px;
+            padding: 22px;
             text-align: center;
-            margin-bottom: 25px;
+            margin-bottom: 22px;
             animation: fadeIn 0.6s ease;
         }
 
         .success-banner h2 {
             color: var(--gold);
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             font-size: 1.4rem;
         }
 
-        .code-highlight {
-            display: inline-block;
-            background-color: var(--bg-dark);
-            color: var(--gold);
-            font-family: monospace;
-            font-size: 1.8rem;
-            font-weight: bold;
-            letter-spacing: 6px;
-            padding: 8px 18px;
-            border-radius: 8px;
-            border: 1px dashed var(--gold);
-            margin: 12px 0;
+        .words-summary {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 14px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
-        .bonus-card {
-            background-color: rgba(9, 28, 21, 0.7);
+        .word-chip {
+            background-color: var(--bg-dark);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .lock-task-card, .bonus-card {
+            background-color: rgba(9, 28, 21, 0.75);
             border: 1px solid var(--border-gold);
             border-left: 5px solid var(--gold);
             border-radius: 10px;
             padding: 20px;
+            margin-bottom: 20px;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             animation: fadeIn 0.8s ease;
         }
 
-        .bonus-card h3 {
+        .lock-task-card h3, .bonus-card h3 {
             color: var(--gold);
             margin-bottom: 10px;
             font-family: Georgia, serif;
+            font-size: 1.2rem;
+        }
+
+        .lock-rule {
+            background-color: rgba(185, 28, 28, 0.2);
+            border: 1px dashed var(--gold);
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin: 12px 0;
+            color: var(--text-main);
         }
 
         @keyframes fadeIn {
@@ -274,117 +275,141 @@
     </div>
 
     <div class="container">
-        <!-- STUFE 1: DIE 3 FRAGEN -->
+        <!-- STUFE 1: 3 FRAGEN -> 3 LÖSUNGSWÖRTER -->
         <div id="stage-1">
             <header>
-                <div class="festive-icons">🎄🔒🎁</div>
-                <h1>Weihnachtliches Zahlenschloss</h1>
-                <p class="subtitle">Löse die drei Rätsel und gib die Ziffern unten ein, um den Code zu prüfen.</p>
+                <div class="festive-icons">🎄🔑🎁</div>
+                <h1>Weihnachtliches Worträtsel</h1>
+                <p class="subtitle">Beantworte alle drei Fragen mit jeweils einem Wort, um zur nächsten Seite zu gelangen.</p>
             </header>
 
             <main>
                 <div class="question-card">
-                    <span class="digit-badge">★ 1. Ziffer</span>
+                    <span class="digit-badge">★ 1. Wort</span>
                     <p class="question-text">
-                        Frage 1: Wie viele Kerzen brennen an Heiligabend auf einem klassischen Adventskranz?
+                        Frage 1: Was leuchtete laut Weihnachtsgeschichte über Bethlehem und zeigt den Weg?
                     </p>
+                    <input type="text" id="w1" class="word-input" placeholder="1. Lösungswort eingeben..." autocomplete="off">
                 </div>
 
                 <div class="question-card">
-                    <span class="digit-badge">★ 2. Ziffer</span>
+                    <span class="digit-badge">★ 2. Wort</span>
                     <p class="question-text">
-                        Frage 2: Wie viele Rentiere ziehen den Schlitten des Weihnachtsmanns (inklusive Rudolph)?
+                        Frage 2: Womit fährt der Weihnachtsmann durch die Winternacht, gezogen von Rentieren?
                     </p>
+                    <input type="text" id="w2" class="word-input" placeholder="2. Lösungswort eingeben..." autocomplete="off">
                 </div>
 
                 <div class="question-card">
-                    <span class="digit-badge">★ 3. Ziffer</span>
+                    <span class="digit-badge">★ 3. Wort</span>
                     <p class="question-text">
-                        Frage 3: Wie viele Heilige Drei Könige brachten Geschenke zur Krippe?
+                        Frage 3: Wo liegt das Christkind in der Weihnachtsgeschichte?
                     </p>
+                    <input type="text" id="w3" class="word-input" placeholder="3. Lösungswort eingeben..." autocomplete="off">
                 </div>
             </main>
 
-            <div class="code-section">
-                <strong>Kombination prüfen:</strong>
-                <div class="scratchpad">
-                    <input type="text" id="d1" maxlength="1" inputmode="numeric" aria-label="Erste Ziffer" placeholder="•">
-                    <input type="text" id="d2" maxlength="1" inputmode="numeric" aria-label="Zweite Ziffer" placeholder="•">
-                    <input type="text" id="d3" maxlength="1" inputmode="numeric" aria-label="Dritte Ziffer" placeholder="•">
-                </div>
-                <button class="btn" onclick="checkCode()">Code überprüfen</button>
+            <div class="submit-area">
+                <button class="btn" onclick="checkWords()">Antworten prüfen</button>
                 <div id="error-msg" class="error-msg"></div>
             </div>
         </div>
 
-        <!-- STUFE 2: GLÜCKWUNSCH & AUFBAUENDES RÄTSEL -->
+        <!-- STUFE 2: GLÜCKWUNSCH, BUCHSTABENZÄHL-AUFGABE FÜR DAS SCHLOSS & FOLGERÄTSEL -->
         <div id="stage-2" class="hidden">
             <header>
-                <div class="festive-icons">🎉🔓✨</div>
-                <h1>Rätsel gelöst!</h1>
+                <div class="festive-icons">🎉🔒✨</div>
+                <h1>Glückwunsch!</h1>
+                <p class="subtitle">Ihr habt alle drei Lösungswörter erraten.</p>
             </header>
 
             <div class="success-banner">
-                <h2>Herzlichen Glückwunsch!</h2>
+                <h2>Ihr habt das Rätsel erraten!</h2>
                 <p style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-                    Ihr habt die richtige Kombination erraten! Gebt diesen Code jetzt in das physische Zahlenschloss ein:
+                    Hier sind eure drei erratenen Wörter:
                 </p>
-                <div id="display-code" class="code-highlight">493</div>
+                <div class="words-summary">
+                    <span id="out-w1" class="word-chip"></span>
+                    <span id="out-w2" class="word-chip"></span>
+                    <span id="out-w3" class="word-chip"></span>
+                </div>
+            </div>
+
+            <div class="lock-task-card">
+                <h3>🔐 Schritt 1: Die Kombination für das Zahlenschloss</h3>
+                <p>
+                    Den fertigen Code verraten wir euch noch nicht direkt – ihr ermittelt ihn selbst über die Wörter:
+                </p>
+                <div class="lock-rule">
+                    <strong>Aufgabe:</strong> Zählt die <strong>Anzahl der Buchstaben</strong> jedes einzelnen Wortes der Reihe nach (1. Wort = 1. Ziffer, 2. Wort = 2. Ziffer, 3. Wort = 3. Ziffer). Gebt diese Kombination nun in das physische Schloss ein!
+                </div>
             </div>
 
             <div class="bonus-card">
-                <h3>🎁 Teil 2: Das nächste Geheimnis</h3>
-                <p style="margin-bottom: 12px;">
-                    Habt ihr das Schloss geöffnet? Sehr gut! Doch die Reise ist noch nicht ganz vorbei. 
-                    Für den nächsten Hinweis braucht ihr euren gerade gefundenen Code (<strong id="ref-code">493</strong>):
+                <h3>🎄 Schritt 2: Das Folgerätsel (auf dem Schloss-Code aufbauend)</h3>
+                <p style="margin-bottom: 10px;">
+                    Sobald das Schloss offen ist, geht es weiter: Nehmt die <strong>erste</strong> und die <strong>dritte</strong> Ziffer eures Schloss-Codes und addiert sie.
                 </p>
                 <p>
-                    <em>„Nehmt die <strong>erste Ziffer</strong> eures Codes, multipliziert sie mit der <strong>dritten Ziffer</strong> und zieht davon die <strong>zweite Ziffer</strong> ab. Schaut dann auf Seite [Ergebnis] in dem Buch, das ihr gerade befreit habt!“</em>
-                </p>
-                <p style="margin-top: 15px; font-size: 0.85rem; color: var(--text-muted);">
-                    (Diesen Text kannst du im HTML-Code ganz leicht an dein eigenes Folge-Rätsel anpassen!)
+                    <em>„Zählt von der Tür aus so viele Schritte in Richtung Weihnachtsbaum (oder sucht das Versteck mit dieser Zahl) – dort wartet der nächste Hinweis!“</em>
                 </p>
             </div>
         </div>
     </div>
 
     <script>
-        // HIER DEINEN RICHTIGEN 3-STELLIGEN CODE EINTRAGEN:
-        const RICHTIGER_CODE = "493";
+        // HIER DEINE DREI RICHTIGEN LÖSUNGSWÖRTER EINTRAGEN (Kleinschreibung reicht):
+        const RICHTIGE_WOERTER = [
+            "stern",
+            "schlitten",
+            "krippe"
+        ];
 
-        // Automatisch zum nächsten Eingabefeld springen
-        const inputs = [document.getElementById('d1'), document.getElementById('d2'), document.getElementById('d3')];
-        inputs.forEach((input, index) => {
-            input.addEventListener('input', () => {
-                if (input.value.length === 1 && index < inputs.length - 1) {
-                    inputs[index + 1].focus();
-                }
-            });
-            // Ermöglicht Absenden mit der Enter-Taste
+        const wordInputs = [
+            document.getElementById('w1'),
+            document.getElementById('w2'),
+            document.getElementById('w3')
+        ];
+
+        // Enter-Taste in jedem Feld ermöglicht Absenden
+        wordInputs.forEach((input) => {
             input.addEventListener('keypress', (e) => {
-                if (e.key === 'Enter') checkCode();
+                if (e.key === 'Enter') {
+                    checkWords();
+                }
             });
         });
 
-        function checkCode() {
-            const eingabe = inputs.map(i => i.value.trim()).join('');
-            const errorMsg = document.getElementById('error-msg');
+        function normalizeWord(text) {
+            return text.trim().toLowerCase();
+        }
 
-            if (eingabe.length < 3) {
-                errorMsg.textContent = "Bitte gib alle drei Ziffern ein.";
+        function formatDisplayWord(text) {
+            const clean = text.trim();
+            if (!clean) return "";
+            return clean.charAt(0).toUpperCase() + clean.slice(1).toLowerCase();
+        }
+
+        function checkWords() {
+            const errorMsg = document.getElementById('error-msg');
+            const userWords = wordInputs.map(input => normalizeWord(input.value));
+
+            if (userWords.some(w => w === "")) {
+                errorMsg.textContent = "Bitte füllt alle drei Wörter aus.";
                 return;
             }
 
-            if (eingabe === RICHTIGER_CODE) {
-                // Code anzeigen und auf Stufe 2 umschalten
-                document.getElementById('display-code').textContent = RICHTIGER_CODE;
-                document.getElementById('ref-code').textContent = RICHTIGER_CODE;
+            const allCorrect = userWords.every((word, idx) => word === RICHTIGE_WOERTER[idx]);
+
+            if (allCorrect) {
+                document.getElementById('out-w1').textContent = formatDisplayWord(wordInputs[0].value);
+                document.getElementById('out-w2').textContent = formatDisplayWord(wordInputs[1].value);
+                document.getElementById('out-w3').textContent = formatDisplayWord(wordInputs[2].value);
+
                 document.getElementById('stage-1').classList.add('hidden');
                 document.getElementById('stage-2').classList.remove('hidden');
             } else {
-                errorMsg.textContent = "Leider falsch – überprüft eure Antworten noch einmal!";
-                inputs.forEach(i => i.value = '');
-                inputs[0].focus();
+                errorMsg.textContent = "Mindestens ein Wort stimmt noch nicht – probiert es noch einmal!";
             }
         }
     </script>
