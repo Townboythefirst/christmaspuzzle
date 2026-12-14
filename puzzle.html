@@ -39,7 +39,6 @@
             position: relative;
         }
 
-        /* Schneeflocken liegen über allem (inkl. Felder & Mitte), blockieren aber keine Klicks/Eingaben */
         .snowflakes {
             position: fixed;
             top: 0;
@@ -59,7 +58,6 @@
             animation: fall linear infinite;
         }
 
-        /* Dauer jeweils um ca. 10% erhöht (langsameres Rieseln) */
         .snowflake:nth-child(1)  { left: 6%;  animation-duration: 13.2s; animation-delay: 0s;   font-size: 1rem; }
         .snowflake:nth-child(2)  { left: 14%; animation-duration: 16.5s; animation-delay: 2s;   font-size: 1.4rem; }
         .snowflake:nth-child(3)  { left: 22%; animation-duration: 11s;   animation-delay: 4s;   font-size: 0.9rem; }
@@ -90,30 +88,6 @@
             border-radius: 18px;
             padding: 30px;
             box-shadow: 0 25px 35px -5px rgba(0, 0, 0, 0.6), 0 0 20px var(--gold-glow);
-        }
-
-        .boxes-group {
-            display: flex;
-            gap: 4px;
-            flex-wrap: nowrap;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .letter-box {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 26px;
-            height: 32px;
-            background-color: var(--bg-dark);
-            border: 1px solid var(--gold);
-            border-radius: 5px;
-            color: var(--gold);
-            font-family: "Courier New", Courier, monospace;
-            font-size: 0.95rem;
-            font-weight: bold;
-            text-transform: uppercase;
         }
 
         header {
@@ -241,7 +215,6 @@
             font-size: 1.4rem;
         }
 
-        /* Buchstaben-Kästchen auf Seite 2: hier Schriftart & Optik anpassen */
         .words-grid {
             display: flex;
             flex-direction: column;
@@ -253,8 +226,16 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-            flex-wrap: wrap;
+            gap: 4px;
+            flex-wrap: nowrap;
+        }
+
+        .row-separator {
+            width: 75%;
+            max-width: 340px;
+            height: 1px;
+            margin: 4px auto;
+            background: linear-gradient(90deg, transparent, var(--border-gold), transparent);
         }
 
         .plus-divider {
@@ -268,23 +249,24 @@
 
         .boxes-group {
             display: flex;
-            gap: 5px;
-            flex-wrap: wrap;
+            gap: 4px;
+            flex-wrap: nowrap;
             justify-content: center;
+            align-items: center;
         }
 
         .letter-box {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 32px;
-            height: 36px;
+            width: 26px;
+            height: 32px;
             background-color: var(--bg-dark);
             border: 1px solid var(--gold);
-            border-radius: 6px;
+            border-radius: 5px;
             color: var(--gold);
             font-family: "Courier New", Courier, monospace;
-            font-size: 1.1rem;
+            font-size: 0.95rem;
             font-weight: bold;
             text-transform: uppercase;
         }
@@ -316,15 +298,45 @@
             color: var(--text-main);
         }
 
+        .dial-preview {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .dial-slot {
+            width: 40px;
+            height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--bg-dark);
+            border: 2px solid var(--gold);
+            border-radius: 8px;
+            color: var(--gold);
+            font-family: "Courier New", Courier, monospace;
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        @media (max-width: 480px) {
-            .container { padding: 20px; }
+        @media (max-width: 520px) {
+            body { padding: 12px; }
+            .container { padding: 14px; border-radius: 14px; }
             h1 { font-size: 1.4rem; }
-            .letter-box { width: 28px; height: 32px; font-size: 1rem; }
+            .boxes-group { gap: 1px; }
+            .letter-box {
+                width: 17px;
+                height: 23px;
+                font-size: 0.72rem;
+                border-radius: 3px;
+            }
+            .dial-slot { width: 36px; height: 44px; font-size: 1.1rem; }
         }
     </style>
 </head>
@@ -348,37 +360,37 @@
     </div>
 
     <div class="container">
-        <!-- STUFE 1: 3 FRAGEN -> 3 LÖSUNGSWÖRTER -->
+        <!-- STUFE 1: 3 FRAGEN -> 3 LÖSUNGEN -->
         <div id="stage-1">
             <header>
                 <div class="festive-icons">🎄🔑🎁</div>
-                <h1>Weihnachtliches Worträtsel</h1>
-                <p class="subtitle">Beantworte alle drei Fragen mit jeweils einem Wort, um zur nächsten Seite zu gelangen.</p>
+                <h1>Kleines Rätsel</h1>
+                <p class="subtitle">Beantworte alle drei Fragen, um zur nächsten Seite zu gelangen.</p>
             </header>
 
             <main>
                 <div class="question-card">
-                    <span class="digit-badge">★ 1. Wort</span>
+                    <span class="digit-badge">★ 1. Frage</span>
                     <p class="question-text">
-                        Frage 1: Ein farbenfroher, sich verwandelnder "Erdlöwe", der sich selbst treu bleibt?
+                        Frage 1: Ein farbenfroher, sich verwandelnder „Erdlöwe“, der sich selbst treu bleibt. Wer bin ich?
                     </p>
-                    <input type="text" id="w1" class="word-input" placeholder="Lösungswort eingeben..." autocomplete="off">
+                    <input type="text" id="w1" class="word-input" placeholder="1. Lösungswort eingeben..." autocomplete="off">
                 </div>
 
                 <div class="question-card">
-                    <span class="digit-badge">★ 2. Wort</span>
+                    <span class="digit-badge">★ 2. Frage</span>
                     <p class="question-text">
-                        Frage 2: Ein tierisches (und menschliches) Paradies, in dem man es sich nach seinem Belieben gemütlich machen kann?
+                        Frage 2: Ein tierisches (und menschliches) Paradies, in dem man es sich nach seinem Belieben gemütlich machen kann. Was bin ich?
                     </p>
-                    <input type="text" id="w2" class="word-input" placeholder="Lösungswort eingeben..." autocomplete="off">
+                    <input type="text" id="w2" class="word-input" placeholder="2. Lösungswort eingeben..." autocomplete="off">
                 </div>
 
                 <div class="question-card">
-                    <span class="digit-badge">★ 3. Wort</span>
+                    <span class="digit-badge">★ 3. Frage</span>
                     <p class="question-text">
                         Frage 3: In jeder Situation behalte ich einen kühlen Kopf und analysiere die Lage. Ich mache alles, damit meine Identität nicht ans Licht kommt. Leider ist dies in letzter Zeit immer anstrengender geworden. Wer bin ich?
                     </p>
-                    <input type="text" id="w3" class="word-input" placeholder="Vorname eingeben..." autocomplete="off">
+                    <input type="text" id="w3" class="word-input" placeholder="3. Lösungswort (Vorname) eingeben..." autocomplete="off">
                 </div>
             </main>
 
@@ -388,7 +400,7 @@
             </div>
         </div>
 
-        <!-- STUFE 2: GLÜCKWUNSCH & SUBTILE HINWEISE FÜR DAS SCHLOSS -->
+        <!-- STUFE 2: GLÜCKWUNSCH & 4-STELLIGES ZAHLENSCHLOSS -->
         <div id="stage-2" class="hidden">
             <header>
                 <div class="festive-icons">🎉🔒✨</div>
@@ -405,9 +417,11 @@
                     <div class="word-row">
                         <div id="boxes-w1" class="boxes-group"></div>
                     </div>
+                    <div class="row-separator" aria-hidden="true"></div>
                     <div class="word-row">
                         <div id="boxes-w2" class="boxes-group"></div>
-                    </div>                    
+                    </div>
+                    <div class="row-separator" aria-hidden="true"></div>
                     <div class="word-row">
                         <div id="boxes-w3" class="boxes-group"></div>
                     </div>
@@ -422,6 +436,7 @@
                 <div class="lock-rule">
                     <strong>Aufgabe:</strong> Die richtige Kombination eingeben!
                 </div>
+                
             </div>
         </div>
     </div>
@@ -457,7 +472,7 @@
             for (const char of word.trim()) {
                 if (char === " ") {
                     const spacer = document.createElement("span");
-                    spacer.style.width = "10px";
+                    spacer.style.width = "4px";
                     container.appendChild(spacer);
                 } else {
                     const box = document.createElement("span");
@@ -489,7 +504,7 @@
                 document.getElementById('stage-1').classList.add('hidden');
                 document.getElementById('stage-2').classList.remove('hidden');
             } else {
-                errorMsg.textContent = "Mindestens ein Wort stimmt noch nicht – probiert es noch einmal!";
+                errorMsg.textContent = "Mindestens eine Lösung stimmt noch nicht – probiert es noch einmal!";
             }
         }
     </script>
