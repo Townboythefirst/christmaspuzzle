@@ -83,13 +83,37 @@
         .container {
             position: relative;
             z-index: 1;
-            max-width: 620px;
+            max-width: 700px;
             width: 100%;
             background-color: var(--card-bg);
             border: 2px solid var(--border-gold);
             border-radius: 18px;
-            padding: 35px;
+            padding: 30px;
             box-shadow: 0 25px 35px -5px rgba(0, 0, 0, 0.6), 0 0 20px var(--gold-glow);
+        }
+
+        .boxes-group {
+            display: flex;
+            gap: 4px;
+            flex-wrap: nowrap;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .letter-box {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 32px;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--gold);
+            border-radius: 5px;
+            color: var(--gold);
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.95rem;
+            font-weight: bold;
+            text-transform: uppercase;
         }
 
         header {
@@ -336,25 +360,25 @@
                 <div class="question-card">
                     <span class="digit-badge">★ 1. Wort</span>
                     <p class="question-text">
-                        Frage 1: Was leuchtete laut Weihnachtsgeschichte über Bethlehem und zeigt den Weg?
+                        Frage 1: Ein farbenfroher, sich verwandelnder "Erdlöwe", der sich selbst treu bleibt?
                     </p>
-                    <input type="text" id="w1" class="word-input" placeholder="1. Lösungswort eingeben..." autocomplete="off">
+                    <input type="text" id="w1" class="word-input" placeholder="Lösungswort eingeben..." autocomplete="off">
                 </div>
 
                 <div class="question-card">
                     <span class="digit-badge">★ 2. Wort</span>
                     <p class="question-text">
-                        Frage 2: Womit fährt der Weihnachtsmann durch die Winternacht, gezogen von Rentieren?
+                        Frage 2: Ein tierisches (und menschliches) Paradies, in dem man es sich nach seinem Belieben gemütlich machen kann?
                     </p>
-                    <input type="text" id="w2" class="word-input" placeholder="2. Lösungswort eingeben..." autocomplete="off">
+                    <input type="text" id="w2" class="word-input" placeholder="Lösungswort eingeben..." autocomplete="off">
                 </div>
 
                 <div class="question-card">
                     <span class="digit-badge">★ 3. Wort</span>
                     <p class="question-text">
-                        Frage 3: Wo liegt das Christkind in der Weihnachtsgeschichte?
+                        Frage 3: In jeder Situation behalte ich einen kühlen Kopf und analysiere die Lage. Ich mache alles, damit meine Identität nicht ans Licht kommt. Leider ist dies in letzter Zeit immer anstrengender geworden. Wer bin ich?
                     </p>
-                    <input type="text" id="w3" class="word-input" placeholder="3. Lösungswort eingeben..." autocomplete="off">
+                    <input type="text" id="w3" class="word-input" placeholder="Vorname eingeben..." autocomplete="off">
                 </div>
             </main>
 
@@ -383,8 +407,7 @@
                     </div>
                     <div class="word-row">
                         <div id="boxes-w2" class="boxes-group"></div>
-                    </div>
-                    <div class="plus-divider" aria-hidden="true">+</div>
+                    </div>                    
                     <div class="word-row">
                         <div id="boxes-w3" class="boxes-group"></div>
                     </div>
@@ -407,7 +430,7 @@
         const RICHTIGE_WOERTER = [
             "neeko",
             "animal crossing",
-            "kakashi"
+            "loid"
         ];
 
         const wordInputs = [
