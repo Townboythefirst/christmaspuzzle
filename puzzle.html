@@ -396,6 +396,7 @@
                     <div class="word-row">
                         <div id="boxes-w2" class="boxes-group"></div>
                     </div>
+                    <div class="plus-divider" aria-hidden="true">+</div>
                     <div class="word-row">
                         <div id="boxes-w3" class="boxes-group"></div>
                     </div>
@@ -414,12 +415,12 @@
         </div>
     </div>
 
-    <script>
-        // HIER DEINE DREI RICHTIGEN LÖSUNGSWÖRTER EINTRAGEN (Kleinschreibung reicht):
+   <script>
+        // HIER DEINE DREI RICHTIGEN LÖSUNGSWÖRTER IN KLEINSCHRIFT EINTRAGEN:
         const RICHTIGE_WOERTER = [
-            "Neeko",
-            "Yuri",
-            "Kakashi"
+            "neeko",
+            "animal crossing",
+            "kakashi"
         ];
 
         const wordInputs = [
@@ -461,11 +462,11 @@
                 return;
             }
 
-            const allCorrect = userWords.every((word, idx) => word === RICHTIGE_WOERTER[idx]);
+            const allCorrect = userWords.every((word, idx) => word === RICHTIGE_WOERTER[idx].toLowerCase());
 
             if (allCorrect) {
                 renderLetterBoxes("boxes-w1", wordInputs[0].value);
-                renderLetterBoxes("boxes-w2", wordInputs[1].value);
+                renderLetterBoxes("boxes-w2", "Animal Crossing");
                 renderLetterBoxes("boxes-w3", wordInputs[2].value);
 
                 document.getElementById('stage-1').classList.add('hidden');
