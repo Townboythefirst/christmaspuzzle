@@ -221,7 +221,7 @@
         .words-grid {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
             margin-top: 16px;
         }
 
@@ -233,19 +233,20 @@
             flex-wrap: wrap;
         }
 
-        .row-label {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-right: 6px;
-            min-width: 54px;
-            text-align: right;
+        .plus-divider {
+            color: var(--gold);
+            font-family: "Courier New", Courier, monospace;
+            font-size: 1.3rem;
+            font-weight: bold;
+            line-height: 1;
+            user-select: none;
         }
 
         .boxes-group {
             display: flex;
             gap: 5px;
             flex-wrap: wrap;
+            justify-content: center;
         }
 
         .letter-box {
@@ -289,19 +290,6 @@
             padding: 12px 14px;
             margin: 12px 0;
             color: var(--text-main);
-        }
-
-        .subtle-hint {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-
-        .subtle-hint code {
-            font-family: "Courier New", Courier, monospace;
-            color: var(--gold);
-            background-color: var(--bg-dark);
-            padding: 2px 6px;
-            border-radius: 4px;
         }
 
         @keyframes fadeIn {
@@ -390,7 +378,7 @@
                     Hier sind eure Wörter:
                 </p>
                 <div class="words-grid">
-                   <div class="word-row">
+                    <div class="word-row">
                         <div id="boxes-w1" class="boxes-group"></div>
                     </div>
                     <div class="word-row">
@@ -415,8 +403,7 @@
         </div>
     </div>
 
-   <script>
-        // HIER DEINE DREI RICHTIGEN LÖSUNGSWÖRTER IN KLEINSCHRIFT EINTRAGEN:
+    <script>
         const RICHTIGE_WOERTER = [
             "neeko",
             "animal crossing",
@@ -429,7 +416,6 @@
             document.getElementById('w3')
         ];
 
-        // Enter-Taste in jedem Feld ermöglicht Absenden
         wordInputs.forEach((input) => {
             input.addEventListener('keypress', (e) => {
                 if (e.key === 'Enter') {
@@ -446,10 +432,16 @@
             const container = document.getElementById(containerId);
             container.innerHTML = "";
             for (const char of word.trim()) {
-                const box = document.createElement("span");
-                box.className = "letter-box";
-                box.textContent = char;
-                container.appendChild(box);
+                if (char === " ") {
+                    const spacer = document.createElement("span");
+                    spacer.style.width = "10px";
+                    container.appendChild(spacer);
+                } else {
+                    const box = document.createElement("span");
+                    box.className = "letter-box";
+                    box.textContent = char;
+                    container.appendChild(box);
+                }
             }
         }
 
@@ -462,7 +454,9 @@
                 return;
             }
 
-            const allCorrect = userWords.every((word, idx) => word === RICHTIGE_WOERTER[idx].toLowerCase());
+            const allCorrect = userWords.every((word, idx) =>
+                word.replace(/\s+/g, '') === RICHTIGE_WOERTER[idx].toLowerCase().replace(/\s+/g, '')
+            );
 
             if (allCorrect) {
                 renderLetterBoxes("boxes-w1", wordInputs[0].value);
@@ -479,5 +473,3 @@
 
 </body>
 </html>
-
-
