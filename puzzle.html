@@ -19,7 +19,7 @@
             --border-gold: rgba(234, 179, 8, 0.4);
         }
 
-        * {
+* {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -125,6 +125,14 @@
             margin-bottom: 18px;
         }
 
+        .card-header {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
         .digit-badge {
             display: inline-block;
             background-color: var(--red-accent);
@@ -135,9 +143,31 @@
             text-transform: uppercase;
             padding: 4px 12px;
             border-radius: 20px;
-            margin-bottom: 8px;
             letter-spacing: 1px;
             border: 1px solid var(--gold);
+        }
+
+        .hint-toggle {
+            display: inline-block;
+            background-color: var(--bg-dark);
+            color: var(--gold);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px dashed var(--gold);
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .hint-toggle:hover {
+            background-color: rgba(234, 179, 8, 0.15);
+        }
+
+        .hint-toggle.revealed {
+            background-color: rgba(234, 179, 8, 0.18);
+            border-style: solid;
         }
 
         .question-text {
@@ -148,6 +178,7 @@
 
         .word-input {
             width: 100%;
+			box-sizing: border-box;
             padding: 11px 14px;
             background-color: var(--bg-dark);
             border: 2px solid var(--border-gold);
@@ -370,25 +401,34 @@
 
             <main>
                 <div class="question-card">
-                    <span class="digit-badge">★ 1. Frage</span>
+                    <div class="card-header">
+                        <span class="digit-badge">★ 1. Frage</span>
+                        <button type="button" class="hint-toggle" data-hint="Game-Charakter" onclick="toggleHint(this)">💡 Hinweis</button>
+                    </div>
                     <p class="question-text">
-                        Frage 1: Ein farbenfroher, sich verwandelnder „Erdlöwe“, der sich selbst treu bleibt. Wer bin ich? (Game-Charakter)
+                        Ein farbenfroher, sich verwandelnder „Erdlöwe“, der sich selbst immer treu bleibt. Wer bin ich?
                     </p>
                     <input type="text" id="w1" class="word-input" placeholder="1. Lösungswort eingeben..." autocomplete="off">
                 </div>
 
                 <div class="question-card">
-                    <span class="digit-badge">★ 2. Frage</span>
+                    <div class="card-header">
+                        <span class="digit-badge">★ 2. Frage</span>
+                        <button type="button" class="hint-toggle" data-hint="Spiel" onclick="toggleHint(this)">💡 Hinweis</button>
+                    </div>
                     <p class="question-text">
-                        Frage 2: Ein tierisches (und menschliches) Paradies, in dem man es sich nach seinem Belieben gemütlich machen kann. Was bin ich? (Spiel)
+                        Ein tierisches (und menschliches) Paradies, in dem man es sich nach seinem Belieben gemütlich machen kann. Was bin ich?
                     </p>
                     <input type="text" id="w2" class="word-input" placeholder="2. Lösungswort eingeben..." autocomplete="off">
                 </div>
 
                 <div class="question-card">
-                    <span class="digit-badge">★ 3. Frage</span>
+                    <div class="card-header">
+                        <span class="digit-badge">★ 3. Frage</span>
+                        <button type="button" class="hint-toggle" data-hint="Anime-Charakter" onclick="toggleHint(this)">💡 Hinweis</button>
+                    </div>
                     <p class="question-text">
-                        Frage 3: In jeder Situation behalte ich einen kühlen Kopf und analysiere die Lage. Ich mache alles, damit meine Identität nicht ans Licht kommt. Leider ist dies in letzter Zeit immer anstrengender geworden, Familienleben ist nicht einfach. Wer bin ich? (Anime-Charakter)
+                        In jeder Situation behalte ich einen kühlen Kopf und analysiere die Lage. Ich mache alles, damit meine Identität nicht ans Licht kommt. Leider ist dies in letzter Zeit immer anstrengender geworden, Familienleben ist nicht einfach. Wer bin ich?
                     </p>
                     <input type="text" id="w3" class="word-input" placeholder="3. Lösungswort (Vorname) eingeben..." autocomplete="off">
                 </div>
@@ -442,6 +482,17 @@
     </div>
 
     <script>
+        function toggleHint(btn) {
+            const hintText = btn.getAttribute('data-hint');
+            if (btn.classList.contains('revealed')) {
+                btn.classList.remove('revealed');
+                btn.textContent = '💡 Hinweis';
+            } else {
+                btn.classList.add('revealed');
+                btn.textContent = '💡 ' + hintText;
+            }
+        }
+
         const RICHTIGE_WOERTER = [
             "neeko",
             "animal crossing",
